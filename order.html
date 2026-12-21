@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order for pickup · Funky Cow · Naousa</title>
+  <meta name="description" content="Choose your burgers, fries and shakes from Funky Cow in Naousa, Greece, and pick them up from the shop.">
+  <meta name="theme-color" content="#c8102e">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:ital,wght@0,700;0,900;1,900&family=Fira+Sans:wght@400;500;700&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="order.css">
+</head>
+<body class="order-page">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Funky Cow">
+        <img src="assets/logo.png" alt="" width="52" height="52">
+        <span class="brand-name">Funky Cow</span>
+      </a>
+      <div class="order-tools">
+        <a class="account-link" id="account-link" href="#account" hidden>
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M4 21c.6-4.6 3.8-7 8-7s7.4 2.4 8 7"/></svg>
+          <span id="account-label"></span>
+        </a>
+        <a class="tool-phone" href="tel:+302332300947">2332 300947</a>
+        <button class="lang-toggle" type="button">
+          <span data-lang="en">EN</span> / <span data-lang="el">ΕΛ</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="order-top">
+      <div class="container">
+        <h1 id="page-title" tabindex="-1"></h1>
+        <p id="shop-line"><strong id="open-status"></strong> <span data-t="where"></span></p>
+      </div>
+    </div>
+
+    <noscript><p class="container noscript">Για παραγγελία καλέστε / To order, call <a href="tel:+302332300947">2332 300947</a>.</p></noscript>
+
+    <div id="ordering">
+      <nav class="cats" id="cats"></nav>
+      <div class="container order-grid">
+        <div id="menu-list"></div>
+
+        <section class="ticket" id="ticket" aria-labelledby="ticket-title">
+          <h2 id="ticket-title" tabindex="-1" data-t="yourOrder"></h2>
+          <div id="lines"></div>
+          <form id="checkout" novalidate hidden>
+            <h3 data-t="pickup"></h3>
+            <div class="field">
+              <label for="f-time" data-t="time"></label>
+              <select id="f-time" name="time" aria-describedby="e-time"></select>
+              <p class="err" id="e-time"></p>
+            </div>
+            <div class="field">
+              <label for="f-name" data-t="name"></label>
+              <input id="f-name" name="name" autocomplete="name" maxlength="60" aria-describedby="e-name">
+              <p class="err" id="e-name"></p>
+            </div>
+            <div class="field">
+              <label for="f-phone" data-t="phone"></label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" aria-describedby="e-phone">
+              <p class="err" id="e-phone"></p>
+            </div>
+            <div class="field">
+              <label for="f-note" data-t="note"></label>
+              <textarea id="f-note" name="note" rows="2" maxlength="300"></textarea>
+            </div>
+            <label class="opt reward" id="reward" hidden><input type="checkbox" id="f-reward" name="reward"><span id="reward-text"></span></label>
+            <p class="small" id="earn" hidden></p>
+            <p class="small" data-t="allergy"></p>
+            <button class="btn btn-primary place" type="submit"><span data-t="place"></span> <span id="place-total"></span></button>
+            <p class="small center" data-t="pay"></p>
+          </form>
+        </section>
+      </div>
+      <a class="basket-bar" id="basket-bar" href="#ticket" hidden></a>
+    </div>
+
+    <section class="container done" id="done" hidden></section>
+
+    <section class="container account" id="account-view" hidden>
+      <a class="link back" href="#menu" data-t="backToMenu"></a>
+      <p class="notice" data-t="previewNote"></p>
+      <button type="button" class="edit test-account" id="test-account" data-t="openTest"></button>
+      <div class="signin" id="signin">
+        <div>
+          <h2 data-t="perksTitle"></h2>
+          <ul class="perks"><li data-t="perk1"></li><li data-t="perk2"></li><li id="perk3"></li></ul>
+        </div>
+        <form class="card" id="signin-form" novalidate>
+          <h2 id="signin-title"></h2>
+          <div class="field">
+            <label for="a-email" data-t="email"></label>
+            <input id="a-email" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="x-email">
+            <p class="err" id="x-email"></p>
+          </div>
+          <div id="new-fields">
+            <div class="field">
+              <label for="a-name" data-t="name"></label>
+              <input id="a-name" name="name" autocomplete="name" maxlength="60" aria-describedby="x-name">
+              <p class="err" id="x-name"></p>
+            </div>
+            <div class="field">
+              <label for="a-phone" data-t="phone"></label>
+              <input id="a-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" aria-describedby="x-phone">
+              <p class="err" id="x-phone"></p>
+            </div>
+          </div>
+          <button class="btn btn-primary place" type="submit" id="signin-go"></button>
+          <p class="center"><button type="button" class="link" id="signin-swap"></button></p>
+        </form>
+      </div>
+      <div id="member" hidden></div>
+    </section>
+  </main>
+
+  <dialog id="customise" aria-labelledby="c-title"></dialog>
+  <p class="sr-only" id="live" role="status"></p>
+
+  <script src="account.js"></script>
+  <script src="order.js"></script>
+</body>
+</html>
