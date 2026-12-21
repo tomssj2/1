@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="el">
 <head>
 <meta charset="utf-8">
 <title>Funky Cow — Printed Menu (A4)</title>
@@ -7,271 +7,121 @@
 <style>
   @page { size: 210mm 297mm; margin: 0; }
   html, body { width: 210mm; height: 297mm; }
-  body { background: var(--cream); display: flex; flex-direction: column; overflow: hidden; }
-  .head, .checker, .foot { flex: none; }
+  body { background: var(--red); padding: 3mm; display: flex; flex-direction: column; gap: 2.4mm; overflow: hidden; }
+  .sheet { flex: 1; background: var(--white); border-radius: 4mm; padding: 3mm 4mm 2.5mm; display: flex; flex-direction: column; }
 
   /* ---------- Header ---------- */
-  .head {
-    height: 47mm;
-    display: flex;
-    align-items: center;
-    gap: 9mm;
-    padding: 0 14mm 0 12mm;
-    color: var(--cream);
-    border-bottom: 1.6mm solid var(--turq);
-  }
-  .logo {
-    width: 40mm; height: 40mm; flex: none;
-    border-radius: 50%;
-    background: var(--cream);
-    border: 2.2mm solid var(--white);
-    box-shadow: 0 0 0 1.4mm var(--turq), 2mm 2mm 0 1.4mm rgba(0,0,0,.25);
-    display: grid; place-items: center;
-  }
-  .logo img { width: 97%; }
-  .head-copy { flex: 1; }
-  .head-copy .script { font-size: 17pt; color: var(--white); transform: rotate(-4deg); display: inline-block; margin-bottom: 1mm; }
-  .head-copy h1 {
-    font-size: 54pt;
-    letter-spacing: .5pt;
-    text-shadow: .9mm .9mm 0 var(--ink), 1.8mm 1.8mm 0 var(--red-deep);
-  }
-  .pill {
-    display: inline-block;
-    margin-top: 4mm;
-    background: var(--turq);
-    color: var(--white);
-    font-weight: 700;
-    font-size: 8pt;
-    letter-spacing: 1.4pt;
-    text-transform: uppercase;
-    padding: 1.4mm 3.6mm;
-    border-radius: 10mm;
-    box-shadow: .6mm .6mm 0 var(--ink);
-  }
+  .head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 4mm; }
+  .head img { width: 34mm; height: 34mm; border-radius: 50%; }
+  .check { width: 76mm; height: 12mm; color: var(--turq-dark); }
+  .check:first-child { justify-self: end; }
+  .tagline { display: flex; align-items: center; gap: 5mm; margin: 1mm 0 6.5mm; color: var(--turq-dark); font: italic 900 22pt/1 var(--font-display); letter-spacing: 1pt; }
+  .tagline i, .beef i { flex: 1; height: 1.5mm; border: solid var(--turq-dark); border-width: .5mm 0; }
 
-  .checker { height: 6mm; background-size: 6mm 6mm; background-position: 0 0, 3mm 3mm; }
+  /* ---------- Boxes ---------- */
+  .cols { display: grid; grid-template-columns: 1.1fr 1fr; gap: 0 3.5mm; }
+  .col { display: flex; flex-direction: column; gap: 6mm; }
+  .cols.mid { grid-template-columns: 1fr 1fr; margin-top: 7mm; }
+  .cols.low { grid-template-columns: 24mm 1fr 1.2fr; margin-top: 7mm; }
+  .box { position: relative; border: .6mm solid var(--red); border-radius: 3.5mm; padding: 4.6mm 3.5mm 1.2mm; }
+  .grow { flex: 1; }
+  .box > h2 { position: absolute; top: -4mm; left: 50%; transform: translateX(-50%); white-space: nowrap; background: var(--red); color: var(--white); border-radius: 10mm; padding: 1.1mm 7mm; font: italic 900 16pt/1 var(--font-display); letter-spacing: .4pt; box-shadow: 0 0 0 .8mm var(--white); }
+  .box > h2.teal { background: var(--turq-dark); }
+  .burgers { flex: 1; padding-top: 6.5mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .burgers > h2 { font-size: 23pt; text-transform: uppercase; top: -5.5mm; }
+  .beef { display: flex; align-items: center; gap: 3mm; padding: 0 14mm; color: var(--turq-dark); font: italic 900 15pt/1 var(--font-display); }
+  article { padding: 1.2mm 0; }
+  article + article, .line + .line { border-top: .3mm solid var(--turq); }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 3mm; }
+  h3 { font: 700 13.5pt/1.1 var(--font-body); }
+  h3 small { font-size: 9pt; font-weight: 500; }
+  .chili { width: 4.4mm; height: 4.4mm; vertical-align: -.5mm; }
+  .price { flex: none; background: var(--red); color: var(--white); border-radius: 5mm; padding: .7mm 3mm; font: italic 900 13pt/1 var(--font-display); letter-spacing: .3pt; }
+  article p { font-size: 8.6pt; line-height: 1.28; margin-top: .2mm; padding-right: 2mm; }
+  .small article { padding: .7mm 0; }
+  .small h3 { font-size: 11pt; }
+  .small .price { font-size: 11pt; padding: .5mm 2.6mm; }
+  .addon { margin: -2.6mm 0 -.6mm; background: var(--red); color: var(--white); border-radius: 10mm; padding: 1.9mm 4mm; display: flex; justify-content: space-between; font: italic 900 11.2pt/1 var(--font-display); white-space: nowrap; }
+  .line { display: flex; justify-content: space-between; align-items: center; gap: 2mm; font-size: 9pt; line-height: 1.2; padding: .55mm 0; }
+  .c { text-align: center; font-size: 8pt; line-height: 1.3; }
+  .shake { width: 20mm; align-self: center; justify-self: center; }
 
-  /* ---------- Body ---------- */
-  main { flex: 1; padding: 7mm 12mm 0; display: flex; flex-direction: column; gap: 6.5mm; }
-
-  .board {
-    position: relative;
-    background: var(--white);
-    border: .7mm solid var(--red);
-    border-radius: 4mm;
-    box-shadow: 1.6mm 1.6mm 0 var(--red);
-    padding: 7.5mm 7mm 4mm;
-  }
-  .board::before {
-    content: ""; position: absolute; inset: 1.8mm;
-    border: .35mm dashed var(--turq); border-radius: 2.6mm; opacity: .5;
-  }
-  .board-title {
-    position: absolute; top: -5.2mm; left: 7mm;
-    background: var(--red); color: var(--white);
-    font-size: 17pt; letter-spacing: 1pt;
-    padding: 1.2mm 5mm 1mm;
-    border-radius: 2.4mm;
-    box-shadow: .8mm .8mm 0 var(--ink);
-  }
-  .board-title small { font-family: var(--font-body); font-weight: 500; font-size: 8pt; letter-spacing: .6pt; margin-left: 2mm; text-transform: none; opacity: .9; }
-  .board.turq { border-color: var(--turq); box-shadow: 1.6mm 1.6mm 0 var(--turq); }
-  .board.turq::before { border-color: var(--red); opacity: .35; }
-  .board.turq .board-title { background: var(--turq); }
-
-  .items { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 9mm; position: relative; }
-  .items.one { grid-template-columns: 1fr; gap: 2.4mm; }
-  .item-head { display: flex; align-items: baseline; gap: 1.6mm; }
-  .item-head h3 { font-family: var(--font-display); font-weight: 900; text-transform: uppercase; font-size: 13pt; line-height: 1; }
-  .dots { flex: 1; border-bottom: .5mm dotted var(--red); transform: translateY(-.9mm); min-width: 4mm; }
-  .turq .dots { border-color: var(--turq); }
-  .price { font-family: var(--font-display); font-weight: 900; font-size: 13pt; color: var(--red); font-variant-numeric: tabular-nums; }
-  .turq .price { color: var(--turq-dark); }
-  .en { font-size: 7.3pt; line-height: 1.35; color: var(--muted); margin-top: .8mm; }
-  .el { font-size: 7.1pt; line-height: 1.35; color: var(--turq-dark); font-style: italic; margin-top: .3mm; }
-  .tag {
-    display: inline-block; font-size: 5.6pt; font-weight: 700; letter-spacing: 1pt; text-transform: uppercase;
-    background: var(--red); color: var(--white); padding: .5mm 1.8mm; border-radius: 5mm; margin-left: 1.4mm;
-    transform: translateY(-.6mm);
-  }
-  .turq .tag { background: var(--turq); }
-
-  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; }
-
-  .combo {
-    position: relative;
-    margin-top: 1mm;
-    display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .6mm 3mm;
-    background: var(--red); color: var(--white);
-    border-radius: 3mm;
-    padding: 2.4mm 5mm;
-    box-shadow: 1mm 1mm 0 var(--ink);
-  }
-  .combo .display { font-size: 14pt; white-space: nowrap; letter-spacing: .6pt; }
-  .combo p { grid-column: 1 / -1; }
-  .combo .script { grid-column: 1 / -1; line-height: 1.2; }
-  .combo .script { font-size: 12pt; color: var(--cream); }
-  .combo .price-big { white-space: nowrap; font-family: var(--font-display); font-weight: 900; font-size: 20pt; background: var(--cream); color: var(--red); padding: .4mm 3mm; border-radius: 2mm; }
-  .combo p { font-size: 8pt; line-height: 1.3; }
-
-  /* ---------- Footer ---------- */
-  .foot {
-    margin-top: auto;
-    background: var(--ink); color: var(--cream);
-    border-top: 1.4mm solid var(--turq);
-    display: flex; align-items: center; gap: 6mm;
-    padding: 3mm 12mm;
-  }
-  .foot .brand { font-family: var(--font-script); font-size: 16pt; line-height: 1; }
-  .foot .brand span { display: block; font-family: var(--font-display); font-weight: 700; font-size: 7pt; letter-spacing: 2.4pt; color: var(--turq); text-transform: uppercase; margin-top: 1.2mm; }
-  .foot .info { flex: 1; font-size: 6.6pt; line-height: 1.5; border-left: .3mm solid rgba(251,243,228,.3); padding-left: 6mm; }
-  .foot .info strong { color: var(--white); }
-  .foot .qr { display: flex; align-items: center; gap: 2.4mm; font-size: 6.8pt; line-height: 1.3; text-align: right; }
-  .foot .qr img { width: 12.5mm; height: 12.5mm; background: var(--white); padding: 1.2mm; border-radius: 1.2mm; }
+  /* ---------- Legend and contact ---------- */
+  .legend { margin-top: auto; border-top: .4mm solid var(--turq); padding-top: 1.8mm; display: flex; justify-content: space-between; align-items: center; font-size: 8.2pt; line-height: 1.3; }
+  .legend > * + * { border-left: .4mm solid var(--turq); padding-left: 4mm; }
+  .contact { background: var(--white); border-radius: 4mm; padding: 1.8mm 3mm 1.3mm; color: var(--turq-dark); text-align: center; }
+  .where { display: grid; grid-template-columns: 1fr 1fr; font-weight: 700; font-size: 14pt; line-height: 1.25; }
+  .where small { display: block; color: var(--red); font-size: 9pt; }
+  .where div + div { border-left: .4mm solid var(--turq); }
+  .phone { margin-top: 2mm; background: var(--turq-dark); color: var(--white); border-radius: 3mm; padding: 1.8mm 6mm; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 12pt; line-height: 1.3; }
+  .phone small { display: block; font-size: 9.5pt; }
+  .phone b { font-size: 25pt; line-height: 1; }
+  .legal { margin-top: 1.2mm; font-size: 6.3pt; color: var(--muted); }
 </style>
 </head>
 <body>
-
-<header class="head stripes">
-  <div class="logo"><img src="../assets/logo.png" alt="Funky Cow"></div>
-  <div class="head-copy">
-    <span class="script">Welcome to the diner</span>
-    <h1 class="display">The Menu</h1>
-    <span class="pill">Family-owned diner · Νάουσα</span>
-  </div>
-</header>
-<div class="checker"></div>
-
-<main>
-  <!-- Burgers -->
-  <section class="board">
-    <h2 class="board-title display">Smash Burgers <small>smashed to order on the flat-top</small></h2>
-    <div class="items">
-      <div>
-        <div class="item-head"><h3>The Funky Classic<span class="tag">Best seller</span></h3><span class="dots"></span><span class="price">€8.50</span></div>
-        <p class="en">Double smashed beef, American cheese, pickles, onions, Funky sauce, toasted brioche.</p>
-        <p class="el">Διπλό smash μοσχάρι, cheddar, πίκλες, κρεμμύδι, Funky sauce, ψημένο brioche.</p>
-      </div>
-      <div>
-        <div class="item-head"><h3>Single Smash</h3><span class="dots"></span><span class="price">€6.50</span></div>
-        <p class="en">One crispy patty, cheese, ketchup, mustard, pickles. Simple and perfect.</p>
-        <p class="el">Ένα τραγανό μπιφτέκι, τυρί, κέτσαπ, μουστάρδα, πίκλες.</p>
-      </div>
-      <div>
-        <div class="item-head"><h3>Bacon Moo-ver</h3><span class="dots"></span><span class="price">€9.50</span></div>
-        <p class="en">Double beef, crispy bacon, cheddar, caramelized onions, smoky BBQ sauce.</p>
-        <p class="el">Διπλό μοσχάρι, τραγανό μπέικον, cheddar, καραμελωμένα κρεμμύδια, καπνιστή BBQ.</p>
-      </div>
-      <div>
-        <div class="item-head"><h3>Rock 'n' Roll Jalapeño</h3><span class="dots"></span><span class="price">€9.00</span></div>
-        <p class="en">Double beef, pepper jack, pickled jalapeños, chipotle mayo. Brings the heat.</p>
-        <p class="el">Διπλό μοσχάρι, pepper jack, jalapeños τουρσί, chipotle μαγιονέζα.</p>
-      </div>
-      <div>
-        <div class="item-head"><h3>Greek Diner</h3><span class="dots"></span><span class="price">€9.00</span></div>
-        <p class="en">Double beef, grilled graviera cheese, tomato, red onion, oregano-yogurt sauce.</p>
-        <p class="el">Διπλό μοσχάρι, ψητή γραβιέρα, ντομάτα, κόκκινο κρεμμύδι, σάλτσα γιαουρτιού με ρίγανη.</p>
-      </div>
-      <div>
-        <div class="item-head"><h3>Crispy Chick</h3><span class="dots"></span><span class="price">€8.50</span></div>
-        <p class="en">Buttermilk fried chicken, slaw, pickles, honey-mustard mayo.</p>
-        <p class="el">Τηγανητό κοτόπουλο buttermilk, coleslaw, πίκλες, μαγιονέζα μέλι-μουστάρδα.</p>
-      </div>
-    </div>
-  </section>
-
-
-  <div class="row">
-    <!-- Shakes -->
-    <section class="board turq">
-      <h2 class="board-title display">Milkshakes</h2>
-      <div class="items one">
-        <div>
-          <div class="item-head"><h3>Strawberry Cow<span class="tag">Fan favorite</span></h3><span class="dots"></span><span class="price">€5.50</span></div>
-          <p class="en">Real strawberries, vanilla ice cream, whipped cream, cherry on top.</p>
-          <p class="el">Αληθινές φράουλες, παγωτό βανίλια, σαντιγί και κεράσι.</p>
-        </div>
-        <div>
-          <div class="item-head"><h3>Classic Vanilla</h3><span class="dots"></span><span class="price">€5.00</span></div>
-          <p class="en">Thick, creamy, old-school vanilla bean.</p>
-          <p class="el">Πηχτό, κρεμώδες, κλασική βανίλια.</p>
-        </div>
-        <div>
-          <div class="item-head"><h3>Triple Chocolate</h3><span class="dots"></span><span class="price">€5.50</span></div>
-          <p class="en">Chocolate ice cream, fudge swirl, chocolate chunks.</p>
-          <p class="el">Παγωτό σοκολάτα, fudge και κομμάτια σοκολάτας.</p>
-        </div>
-        <div>
-          <div class="item-head"><h3>Cookies &amp; Cream</h3><span class="dots"></span><span class="price">€5.50</span></div>
-          <p class="en">Crushed cookies blended into vanilla, extra crumbs on top.</p>
-          <p class="el">Θρυμματισμένα μπισκότα σε βανίλια.</p>
-        </div>
-        <div>
-          <div class="item-head"><h3>Salted Caramel Pretzel</h3><span class="dots"></span><span class="price">€6.00</span></div>
-          <p class="en">Caramel ice cream, sea salt, crunchy pretzel pieces.</p>
-          <p class="el">Παγωτό καραμέλα, θαλασσινό αλάτι, τραγανά pretzel.</p>
-        </div>
-        <div>
-          <div class="item-head"><h3>Pistachio Dream</h3><span class="dots"></span><span class="price">€6.00</span></div>
-          <p class="en">Aegina pistachio cream, vanilla, crushed pistachios.</p>
-          <p class="el">Κρέμα φιστικιού Αιγίνης, βανίλια, τριμμένο φιστίκι.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Sides -->
-    <section class="board">
-      <h2 class="board-title display">Sides &amp; Drinks</h2>
-      <div class="items one">
-        <div>
-          <div class="item-head"><h3>Funky Fries<span class="tag">Must try</span></h3><span class="dots"></span><span class="price">€4.50</span></div>
-          <p class="en">Loaded with cheese sauce, crispy onions and Funky sauce.</p>
-          <p class="el">Με σάλτσα τυριού, τραγανό κρεμμύδι και Funky sauce.</p>
-        </div>
-        <div>
-          <div class="item-head"><h3>Classic Fries</h3><span class="dots"></span><span class="price">€3.00</span></div>
-          <p class="en">Golden, crispy, salted just right.</p>
-          <p class="el">Χρυσές, τραγανές, αλατισμένες όσο πρέπει.</p>
-        </div>
-        <div>
-          <div class="item-head"><h3>Onion Rings</h3><span class="dots"></span><span class="price">€4.00</span></div>
-          <p class="en">Beer-battered and served with ranch.</p>
-          <p class="el">Σε κουρκούτι μπύρας, με σος ranch.</p>
-        </div>
-        <div>
-          <div class="item-head"><h3>Nuggets (6)</h3><span class="dots"></span><span class="price">€4.50</span></div>
-          <p class="en">Crispy chicken bites with your choice of dip.</p>
-          <p class="el">Τραγανές μπουκιές κοτόπουλου με dip της επιλογής σου.</p>
-        </div>
-        <div>
-          <div class="item-head"><h3>Soft Drinks</h3><span class="dots"></span><span class="price">€2.00</span></div>
-          <p class="en">Cola, lemonade, orange soda or water.</p>
-          <p class="el">Cola, λεμονάδα, πορτοκαλάδα ή νερό.</p>
-        </div>
-        <div class="combo">
-          <span class="script">Hungry?</span>
-          <span class="display">Make it a combo</span>
-          <span class="price-big">+€4.00</span>
-          <p>Classic fries &amp; a soft drink with any burger<br><em>Πατάτες &amp; αναψυκτικό με κάθε burger</em></p>
-        </div>
-      </div>
-    </section>
-  </div>
-</main>
-
-<footer class="foot">
-  <div class="brand">Funky Cow<span>Smash ★ Shakes</span></div>
-  <div class="info">
-    <strong>Πλατεία Καρατάσου 4, Νάουσα</strong> · Karatasou Square 4, Naousa<br>
-    Ask us about allergens · Ρωτήστε μας για αλλεργιογόνα · Prices include VAT · Οι τιμές περιλαμβάνουν ΦΠΑ<br>
-    Ο καταναλωτής δεν υποχρεούται να πληρώσει εάν δεν λάβει το νόμιμο παραστατικό (απόδειξη)
-  </div>
-  <div class="qr">
-    <span>Scan for<br>our website</span>
-    <img src="qr-website.svg" alt="QR code to tomssj2.github.io/1">
-  </div>
+<div class="sheet">
+<header class="head"><svg class="check" viewBox="0 0 19 3" aria-hidden="true"><path fill="currentColor" d="M0 0h1v1h-1zM2 0h1v1h-1zM4 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM14 0h1v1h-1zM16 0h1v1h-1zM18 0h1v1h-1zM1 1h1v1h-1zM3 1h1v1h-1zM5 1h1v1h-1zM7 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM13 1h1v1h-1zM15 1h1v1h-1zM17 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1z"/></svg><img src="../assets/logo.png" alt="Funky Cow"><svg class="check" viewBox="0 0 19 3" aria-hidden="true"><path fill="currentColor" d="M0 0h1v1h-1zM2 0h1v1h-1zM4 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM14 0h1v1h-1zM16 0h1v1h-1zM18 0h1v1h-1zM1 1h1v1h-1zM3 1h1v1h-1zM5 1h1v1h-1zM7 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM13 1h1v1h-1zM15 1h1v1h-1zM17 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1z"/></svg></header>
+<div class="tagline"><i></i>SMASH • SHAKES<i></i></div>
+<div class="cols"><div class="col">
+<section class="box burgers"><h2 class="">Smash Burgers</h2>
+<div class="beef"><i></i>100% BEEF<i></i></div><article><div class="row"><h3>Holy Egg <svg class="chili" viewBox="0 0 24 24"><path d="M17 7c3 6-3 14-15 14 6-2 7-6 9-11 1-3 4-5 6-3z" fill="#d9141e" stroke="#7a0a1b" stroke-width="1"/><path d="M12 8c1-3 5-3 6-.5M15.500 6c0-2 1-4 3.500-4.500" fill="none" stroke="#2f8a3a" stroke-width="2.200" stroke-linecap="round"/></svg></h3><b class="price">4,20€</b></div><p>Brioche ψωμάκι, ένα μοσχαρίσιο μπιφτέκι, καπνιστό μπέικον, τηγανητό αυγό, πίκλες, ντομάτα, cheddar, funky cow sauce.</p></article>
+<article><div class="row"><h3>Funky Cheese</h3><b class="price">5,20€</b></div><p>Brioche ψωμάκι, δύο μοσχαρίσια μπιφτέκια, διπλό cheddar, iceberg, πίκλες, μουστάρδα funky, κέτσαπ funky.</p></article>
+<article><div class="row"><h3>Dirty Cow</h3><b class="price">6,20€</b></div><p>Brioche ψωμάκι, δύο μοσχαρίσια μπιφτέκια, διπλό cheddar, καπνιστό μπέικον, καραμελωμένα κρεμμύδια, iceberg, funky cow sauce.</p></article>
+<article><div class="row"><h3>Moo Diablo <svg class="chili" viewBox="0 0 24 24"><path d="M17 7c3 6-3 14-15 14 6-2 7-6 9-11 1-3 4-5 6-3z" fill="#d9141e" stroke="#7a0a1b" stroke-width="1"/><path d="M12 8c1-3 5-3 6-.5M15.500 6c0-2 1-4 3.500-4.500" fill="none" stroke="#2f8a3a" stroke-width="2.200" stroke-linecap="round"/></svg><svg class="chili" viewBox="0 0 24 24"><path d="M17 7c3 6-3 14-15 14 6-2 7-6 9-11 1-3 4-5 6-3z" fill="#d9141e" stroke="#7a0a1b" stroke-width="1"/><path d="M12 8c1-3 5-3 6-.5M15.500 6c0-2 1-4 3.500-4.500" fill="none" stroke="#2f8a3a" stroke-width="2.200" stroke-linecap="round"/></svg></h3><b class="price">6,20€</b></div><p>Brioche ψωμάκι, δύο μοσχαρίσια μπιφτέκια, διπλό cheddar, καπνιστό μπέικον, jalapeños, ντομάτα, iceberg, funky cow sauce.</p></article>
+<article><div class="row"><h3>Truffle Trouble <svg class="chili" viewBox="0 0 24 24"><path d="M17 7c3 6-3 14-15 14 6-2 7-6 9-11 1-3 4-5 6-3z" fill="#d9141e" stroke="#7a0a1b" stroke-width="1"/><path d="M12 8c1-3 5-3 6-.5M15.500 6c0-2 1-4 3.500-4.500" fill="none" stroke="#2f8a3a" stroke-width="2.200" stroke-linecap="round"/></svg></h3><b class="price">6,70€</b></div><p>Brioche ψωμάκι, δύο μοσχαρίσια μπιφτέκια, cheddar, sriracha, ντομάτα, βουτυρένια μανιτάρια portobello, ρόκα, truffle mayo, parmesan sauce.</p></article>
+</section>
+</div><div class="col">
+<section class="box "><h2 class="teal">Crispy Chicken</h2>
+<article><div class="row"><h3>Funky Chick <svg class="chili" viewBox="0 0 24 24"><path d="M17 7c3 6-3 14-15 14 6-2 7-6 9-11 1-3 4-5 6-3z" fill="#d9141e" stroke="#7a0a1b" stroke-width="1"/><path d="M12 8c1-3 5-3 6-.5M15.500 6c0-2 1-4 3.500-4.500" fill="none" stroke="#2f8a3a" stroke-width="2.200" stroke-linecap="round"/></svg></h3><b class="price">5,20€</b></div><p>Brioche ψωμάκι, χειροποίητο παναρισμένο φιλέτο κοτόπουλο, σπιτική coleslaw, funky cow sauce.</p></article>
+<article><div class="row"><h3>Caesar Crunch</h3><b class="price">5,20€</b></div><p>Brioche ψωμάκι, χειροποίητο παναρισμένο φιλέτο κοτόπουλο, caesar sauce, iceberg, ρόκα, ντομάτα.</p></article>
+</section>
+<div class="addon"><span>ΠΡΟΣΘΕΣΕ ΠΑΤΑΤΕΣ ΣΕ ΟΠΟΙΟΔΗΠΟΤΕ BURGER</span><b>+0,80€</b></div>
+<section class="box grow"><h2 class="teal">Fries</h2>
+<article><div class="row"><h3>Classic Fries</h3><b class="price">2,00€</b></div><p>Τραγανές πατάτες με κέτσαπ funky.</p></article>
+<article><div class="row"><h3>Funky Fries</h3><b class="price">2,50€</b></div><p>Πατάτες crinkle-cut με σπιτικό μείγμα μπαχαρικών και funky cow sauce στο πλάι.</p></article>
+<article><div class="row"><h3>Dirty Fries</h3><b class="price">4,00€</b></div><p>Πατάτες με cheddar sauce, καπνιστό μπέικον και πίκλες, με funky cow sauce στο πλάι.</p></article>
+</section>
+</div></div>
+<div class="cols mid">
+<section class="box "><h2 class="">Milkshakes</h2>
+<article><div class="row"><h3>Chocolate Shake</h3><b class="price">3,50€</b></div></article>
+<article><div class="row"><h3>Vanilla Strawberry Shake</h3><b class="price">3,50€</b></div></article>
+</section>
+<section class="box small"><h2 class="">Extra Sauces</h2>
+<article><div class="row"><h3>Funky Ketchup <small>(Κέτσαπ Funky)</small></h3><b class="price">0,50€</b></div></article>
+<article><div class="row"><h3>Funky Honey Mustard</h3><b class="price">0,50€</b></div></article>
+<article><div class="row"><h3>Funky Cow Sauce <svg class="chili" viewBox="0 0 24 24"><path d="M17 7c3 6-3 14-15 14 6-2 7-6 9-11 1-3 4-5 6-3z" fill="#d9141e" stroke="#7a0a1b" stroke-width="1"/><path d="M12 8c1-3 5-3 6-.5M15.500 6c0-2 1-4 3.500-4.500" fill="none" stroke="#2f8a3a" stroke-width="2.200" stroke-linecap="round"/></svg></h3><b class="price">0,50€</b></div></article>
+</section>
+</div>
+<div class="cols low">
+<svg class="shake" viewBox="0 0 120 200" fill="none" stroke="#1d1d1f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M84 62 96 8l12 3-12 56z" fill="#fff"/><path d="m93 21 12 4M90 35l12 4M87 49l12 4" stroke="#c8102e" stroke-width="6" stroke-linecap="butt"/>
+<path d="M22 74h76l-13 82q-2 10-12 10H47q-10 0-12-10z" fill="#f9a8b4"/><path d="M42 88l6 62M60 88v62M78 88l-6 62" stroke="#fff" stroke-width="5"/>
+<path d="M54 166h12v14h-12z" fill="#d6f0ee"/><path d="M32 190q0-11 28-11t28 11q0 5-28 5t-28-5z" fill="#d6f0ee"/>
+<path d="M16 76q-6-15 9-19-1-14 13-15 4-14 20-13 15-1 18 12 14 1 13 15 17 4 11 20-8 9-18 2-9 9-20 1-11 8-21 0-15 7-25-3z" fill="#fff"/>
+<path d="m34 56 5 3M52 46l5-3M70 52l4 4M46 66l5-2M82 66l5 1" stroke="#1a8f99"/><path d="m44 52 4 3M62 62l5-2M76 44l3 3M30 68l4 1" stroke="#c8102e"/>
+<circle cx="56" cy="24" r="10" fill="#c8102e"/><path d="M57 14q2-9 14-11" stroke="#13666e"/></svg><section class="box "><h2 class="teal">Make It Funkier!</h2>
+<div class="line"><span><strong>Extra μπιφτέκι</strong></span><b>+1,50€</b></div>
+<div class="line"><span><strong>Extra καπνιστό μπέικον</strong></span><b>+0,80€</b></div>
+<div class="line"><span><strong>Extra cheddar</strong></span><b>+0,50€</b></div>
+<div class="line"><span><strong>Extra τηγανητό αυγό</strong></span><b>+0,50€</b></div>
+<div class="line"><span><strong>Extra υλικά (ένα υλικό)</strong></span><b>+0,50€</b></div>
+<p class="c">Ρόκα, μανιτάρια, πίκλες, jalapeños, καραμελωμένα κρεμμύδια, παρμεζάνα.</p></section>
+<section class="box "><h2 class="teal">Αναψυκτικά / Ποτά</h2>
+<div class="line"><span><strong>Coca-Cola / Coca-Cola Zero / Fanta / Sprite</strong> 330 ml</span><b>1,70€</b></div>
+<div class="line"><span><strong>Amita Motion</strong> 330 ml</span><b>2,00€</b></div>
+<div class="line"><span><strong>Monster Energy / Ultra White</strong> 500 ml</span><b>2,20€</b></div>
+<div class="line"><span><strong>Alpha Beer</strong> 330 ml</span><b>2,00€</b></div>
+<div class="line"><span><strong>Νερό</strong> 500 ml</span><b>0,50€</b></div>
+</section>
+</div>
+<div class="legend"><span><svg class="chili" viewBox="0 0 24 24"><path d="M17 7c3 6-3 14-15 14 6-2 7-6 9-11 1-3 4-5 6-3z" fill="#d9141e" stroke="#7a0a1b" stroke-width="1"/><path d="M12 8c1-3 5-3 6-.5M15.500 6c0-2 1-4 3.500-4.500" fill="none" stroke="#2f8a3a" stroke-width="2.200" stroke-linecap="round"/></svg> = <strong>Ήπια πικάντικο</strong> (just a bit spicy)</span><span><svg class="chili" viewBox="0 0 24 24"><path d="M17 7c3 6-3 14-15 14 6-2 7-6 9-11 1-3 4-5 6-3z" fill="#d9141e" stroke="#7a0a1b" stroke-width="1"/><path d="M12 8c1-3 5-3 6-.5M15.500 6c0-2 1-4 3.500-4.500" fill="none" stroke="#2f8a3a" stroke-width="2.200" stroke-linecap="round"/></svg><svg class="chili" viewBox="0 0 24 24"><path d="M17 7c3 6-3 14-15 14 6-2 7-6 9-11 1-3 4-5 6-3z" fill="#d9141e" stroke="#7a0a1b" stroke-width="1"/><path d="M12 8c1-3 5-3 6-.5M15.500 6c0-2 1-4 3.500-4.500" fill="none" stroke="#2f8a3a" stroke-width="2.200" stroke-linecap="round"/></svg> = <strong>Πικάντικο</strong> (spicy)</span><span>Για πληροφορίες σχετικά με τα αλλεργιογόνα,<br>απευθυνθείτε στο προσωπικό μας.</span></div>
+</div>
+<footer class="contact">
+<div class="where"><div><small>ΘΑ ΜΑΣ ΒΡΕΙΣ</small>Πλατεία Καρατάσου 4, Νάουσα</div><div><small>ΠΡΟΣΩΡΙΝΟ ΩΡΑΡΙΟ</small>Καθημερινά 17:00–23:00</div></div>
+<div class="phone"><span>Τηλεφωνικές παραγγελίες<small>Μόνο για παραλαβή από το κατάστημα</small></span><b>2332 300947</b></div>
+<p class="legal">Ο καταναλωτής δεν υποχρεούται να πληρώσει εάν δεν λάβει το νόμιμο παραστατικό (απόδειξη)</p>
 </footer>
-
 </body>
 </html>

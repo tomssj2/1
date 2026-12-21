@@ -24,9 +24,6 @@ One-time setup: in the repo on GitHub, go to **Settings → Pages** and set
 
 ## Before going live, fill in
 
-- **Prices and menu items.** The current ones are examples. Edit them in `index.html`. Greek
-  descriptions are in `script.js`.
-- **Opening hours.** They are in the "Visit" section.
 - **Instagram link.** Two `https://instagram.com/` links point to Instagram's home page. Replace
   them with the shop's profile URL.
 
@@ -36,7 +33,7 @@ Built from the same colours, fonts and logo as the website.
 
 | File | What it is |
 | --- | --- |
-| `menu-a4.pdf` | Menu, A4 portrait, English + Greek |
+| `menu-a4.pdf` | Menu, A4 portrait, Greek descriptions |
 | `business-card-print-shop.pdf` | Business card for a print shop: 85 × 55 mm with 3 mm bleed (91 × 61 mm pages), page 1 front, page 2 back |
 | `business-cards-a4-sheet.pdf` | 10 cards per A4 sheet with cut marks, for printing at home (page 1 fronts, page 2 backs, print double-sided) |
 

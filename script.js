@@ -59,37 +59,35 @@
     "hero.lead": "Smash burgers με τραγανές άκρες, ψημένα στη στιγμή στο πλατό, πηχτά milkshakes φτιαγμένα στο χέρι και καλή διάθεση — κατευθείαν από ένα αμερικάνικο diner των '50s.",
     "hero.cta1": "Δες το μενού",
     "hero.cta2": "Βρες μας",
-    "hero.sticker1": "Φρέσκο μοσχάρι!",
+    "hero.sticker1": "100% μοσχάρι",
     "hero.sticker2": "Shakes στο χέρι",
 
     "menu.title": "Το Μενού",
     "menu.sub": "Κάθε burger πατιέται τη στιγμή της παραγγελίας σε καυτό πλατό για τραγανή, καραμελωμένη κρούστα.",
     "menu.tab1": "Burgers",
-    "menu.tab2": "Shakes",
-    "menu.tab3": "Συνοδευτικά",
-    "menu.best": "Best seller",
-    "menu.fav": "Αγαπημένο",
-    "menu.must": "Να το δοκιμάσεις",
-    "menu.b1": "Διπλό smash μοσχάρι, cheddar, πίκλες, κρεμμύδι, Funky sauce, ψημένο brioche.",
-    "menu.b2": "Ένα τραγανό μπιφτέκι, τυρί, κέτσαπ, μουστάρδα, πίκλες. Απλό και τέλειο.",
-    "menu.b3": "Διπλό μοσχάρι, τραγανό μπέικον, cheddar, καραμελωμένα κρεμμύδια, καπνιστή BBQ.",
-    "menu.b4": "Διπλό μοσχάρι, pepper jack, jalapeños τουρσί, chipotle μαγιονέζα. Καυτερό!",
-    "menu.b5": "Διπλό μοσχάρι, ψητή γραβιέρα, ντομάτα, κόκκινο κρεμμύδι, σάλτσα γιαουρτιού με ρίγανη.",
-    "menu.b6": "Τηγανητό κοτόπουλο buttermilk, coleslaw, πίκλες, μαγιονέζα μέλι-μουστάρδα.",
-    "menu.s1": "Αληθινές φράουλες, παγωτό βανίλια, σαντιγί και κεράσι από πάνω.",
-    "menu.s2": "Πηχτό, κρεμώδες, κλασική βανίλια.",
-    "menu.s3": "Παγωτό σοκολάτα, fudge και κομμάτια σοκολάτας.",
-    "menu.s4": "Θρυμματισμένα μπισκότα σε βανίλια, με έξτρα crumble από πάνω.",
-    "menu.s5": "Παγωτό καραμέλα, θαλασσινό αλάτι, τραγανά pretzel.",
-    "menu.s6": "Κρέμα φιστικιού Αιγίνης, βανίλια, τριμμένο φιστίκι.",
-    "menu.f1": "Με σάλτσα τυριού, τραγανό κρεμμύδι και Funky sauce.",
-    "menu.f2": "Χρυσές, τραγανές, αλατισμένες όσο πρέπει.",
-    "menu.f3": "Σε κουρκούτι μπύρας, με σος ranch.",
-    "menu.f4": "Τραγανές μπουκιές κοτόπουλου με dip της επιλογής σου.",
-    "menu.f5": "Cola, λεμονάδα, πορτοκαλάδα ή νερό.",
-    "menu.combo": "Κάν' το Combo",
-    "menu.f6": "Πρόσθεσε πατάτες και αναψυκτικό σε οποιοδήποτε burger.",
-    "menu.note": "Ρώτησέ μας για αλλεργιογόνα. Οι τιμές περιλαμβάνουν ΦΠΑ.",
+    "menu.tab2": "Πατάτες & Sauces",
+    "menu.tab3": "Shakes & Ποτά",
+    "menu.i1": "Brioche ψωμάκι, ένα μοσχαρίσιο μπιφτέκι, καπνιστό μπέικον, τηγανητό αυγό, πίκλες, ντομάτα, cheddar, funky cow sauce.",
+    "menu.i2": "Brioche ψωμάκι, δύο μοσχαρίσια μπιφτέκια, διπλό cheddar, iceberg, πίκλες, μουστάρδα funky, κέτσαπ funky.",
+    "menu.i3": "Brioche ψωμάκι, δύο μοσχαρίσια μπιφτέκια, διπλό cheddar, καπνιστό μπέικον, καραμελωμένα κρεμμύδια, iceberg, funky cow sauce.",
+    "menu.i4": "Brioche ψωμάκι, δύο μοσχαρίσια μπιφτέκια, διπλό cheddar, καπνιστό μπέικον, jalapeños, ντομάτα, iceberg, funky cow sauce.",
+    "menu.i5": "Brioche ψωμάκι, δύο μοσχαρίσια μπιφτέκια, cheddar, sriracha, ντομάτα, βουτυρένια μανιτάρια portobello, ρόκα, truffle mayo, parmesan sauce.",
+    "menu.i6": "Brioche ψωμάκι, χειροποίητο παναρισμένο φιλέτο κοτόπουλο, σπιτική coleslaw, funky cow sauce.",
+    "menu.i7": "Brioche ψωμάκι, χειροποίητο παναρισμένο φιλέτο κοτόπουλο, caesar sauce, iceberg, ρόκα, ντομάτα.",
+    "menu.i8": "Πρόσθεσε πατάτες σε οποιοδήποτε burger",
+    "menu.i9": "Extra μπιφτέκι",
+    "menu.i10": "Extra καπνιστό μπέικον",
+    "menu.i11": "Extra τηγανητό αυγό",
+    "menu.i12": "Extra υλικά (ένα υλικό)",
+    "menu.i13": "Ρόκα, μανιτάρια, πίκλες, jalapeños, καραμελωμένα κρεμμύδια, παρμεζάνα.",
+    "menu.i14": "Τραγανές πατάτες με κέτσαπ funky.",
+    "menu.i15": "Πατάτες crinkle-cut με σπιτικό μείγμα μπαχαρικών και funky cow sauce στο πλάι.",
+    "menu.i16": "Πατάτες με cheddar sauce, καπνιστό μπέικον και πίκλες, με funky cow sauce στο πλάι.",
+    "menu.i17": "Αναψυκτικά / Ποτά",
+    "menu.i18": "Νερό",
+    "menu.mild": "Ήπια πικάντικο",
+    "menu.hot": "Πικάντικο",
+    "menu.note": "Για πληροφορίες σχετικά με τα αλλεργιογόνα, απευθυνθείτε στο προσωπικό μας.",
 
     "story.title": "Υπόθεση Οικογενειακή",
     "story.p1": "Το Funky Cow είναι ένα μικρό, οικογενειακό μαγαζί στην καρδιά της Νάουσας. Ερωτευτήκαμε το κλασικό αμερικάνικο diner — τα κόκκινα καθίσματα, τα καρό πατώματα, το τσιτσίρισμα στο πλατό — και αποφασίσαμε ότι η πόλη μας χρειαζόταν ένα δικό της.",
@@ -103,10 +101,10 @@
     "visit.addr1": "Πλατεία Καρατάσου 4",
     "visit.addr2": "Νάουσα",
     "visit.map": "Άνοιγμα χάρτη",
-    "visit.hours": "Ωράριο",
-    "visit.d1": "Δευ – Πεμ",
-    "visit.d2": "Παρ – Σαβ",
-    "visit.d3": "Κυριακή",
+    "visit.hours": "Προσωρινό ωράριο",
+    "visit.d1": "Καθημερινά",
+    "visit.phone": "Τηλεφωνικές παραγγελίες",
+    "visit.pickup": "Μόνο για παραλαβή από το κατάστημα.",
     "visit.say": "Πες ένα γεια",
     "visit.dm": "Ερωτήσεις, μεγάλες παραγγελίες ή απλά ένα γεια; Στείλε μας DM.",
 
@@ -127,6 +125,13 @@
   nodes.forEach((n) => (en[n.dataset.i18n] = n.textContent.trim()));
   const dict = { en, el };
 
+  // Prices are written "€4.20" in the HTML; Greek shows them as "4,20€".
+  const prices = Array.from(document.querySelectorAll(".price"), (n) => [n, n.textContent]);
+
+  // Chili icons carry their meaning as a label for screen readers.
+  const chilies = Array.from(document.querySelectorAll(".chili"), (n) => [n, n.getAttribute("aria-label")]);
+  const chiliEl = { "Just a bit spicy": el["menu.mild"], "Spicy": el["menu.hot"] };
+
   const langBtn = document.querySelector(".lang-toggle");
 
   function setLang(lang) {
@@ -134,6 +139,10 @@
       const text = dict[lang][n.dataset.i18n];
       if (text) n.textContent = text;
     });
+    prices.forEach(([n, text]) => {
+      n.textContent = lang === "el" ? text.replace("€", "").replace(".", ",") + "€" : text;
+    });
+    chilies.forEach(([n, label]) => n.setAttribute("aria-label", lang === "el" ? chiliEl[label] : label));
     document.documentElement.lang = lang;
     langBtn.querySelectorAll("[data-lang]").forEach((s) =>
       s.classList.toggle("active", s.dataset.lang === lang)
