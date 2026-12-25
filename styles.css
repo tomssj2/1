@@ -504,13 +504,13 @@ html[lang="el"] .addr-gr { display: none; }
   .menu-panel { grid-template-columns: 1fr; }
 }
 
-@media (min-width: 761px) and (max-width: 960px) {
+@media (min-width: 861px) and (max-width: 1000px) {
   .site-nav { gap: 16px; white-space: nowrap; }
   .site-nav a { font-size: 1.05rem; letter-spacing: .5px; }
   .brand-name { font-size: 1.3rem; white-space: nowrap; }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 860px) {
   .nav-toggle { display: block; }
   .site-nav {
     position: absolute;

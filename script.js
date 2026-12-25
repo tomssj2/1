@@ -49,6 +49,7 @@
   const el = {
     "nav.menu": "Μενού",
     "nav.order": "Παραγγελία",
+    "nav.account": "Σύνδεση",
     "nav.story": "Η ιστορία μας",
     "nav.visit": "Επίσκεψη",
     "nav.jobs": "Εργασία",

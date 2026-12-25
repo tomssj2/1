@@ -26,18 +26,17 @@ jobs:
         run: |
           mkdir _site
           cp -r index.html order.html styles.css order.css script.js order.js account.js assets _site/
-      # /preview/ is the same order page with customer accounts switched to preview mode.
-      # It is not linked from the site and is hidden from search engines.
-      - name: Build order page preview
+      # /preview/ is a full copy of the site with customer accounts switched to preview mode.
+      # It opens on the order page, its homepage is home.html, and all links stay inside it.
+      # The public site does not link to it, and it is hidden from search engines.
+      - name: Build preview site
         run: |
           mkdir _site/preview
           cp order.css order.js _site/preview/
           sed 's/MODE = "off"/MODE = "preview"/' account.js > _site/preview/account.js
-          sed -e 's#href="index.html"#href="../index.html"#' \
-              -e 's#href="styles.css"#href="../styles.css"#' \
-              -e 's#assets/#../assets/#g' \
-              -e 's#<meta name="theme-color"#<meta name="robots" content="noindex">\n  &#' \
-              order.html > _site/preview/index.html
+          share='s#(href|src)="(assets/|styles.css|script.js)#\1="../\2#; s#<meta name="theme-color"#<meta name="robots" content="noindex">\n  &#'
+          sed -E -e "$share" -e 's#href="index.html"#href="home.html"#' order.html > _site/preview/index.html
+          sed -E -e "$share" -e 's#href="order.html#href="index.html#' -e 's#(data-i18n="nav.account") hidden#\1#' index.html > _site/preview/home.html
       # Browsers keep files for 10 minutes. A new address per release stops them from
       # mixing an old script or stylesheet with a new page.
       - name: Version scripts and stylesheets
