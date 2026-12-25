@@ -25,7 +25,19 @@ jobs:
       - name: Collect site files
         run: |
           mkdir _site
-          cp -r index.html styles.css script.js assets preview _site/
+          cp -r index.html styles.css script.js assets _site/
+      # The order page is not linked from the site yet. It is served at /preview/, with
+      # customer accounts switched to preview mode and hidden from search engines.
+      - name: Build order page preview
+        run: |
+          mkdir _site/preview
+          cp order.css order.js _site/preview/
+          sed 's/MODE = "off"/MODE = "preview"/' account.js > _site/preview/account.js
+          sed -e 's#href="index.html"#href="../index.html"#' \
+              -e 's#href="styles.css"#href="../styles.css"#' \
+              -e 's#assets/#../assets/#g' \
+              -e 's#<meta name="theme-color"#<meta name="robots" content="noindex">\n  &#' \
+              order.html > _site/preview/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

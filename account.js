@@ -8,7 +8,7 @@
 // counted by the server, because anything kept in the browser can be changed by the customer.
 
 window.FCAccount = (function () {
-  const MODE = "preview";
+  const MODE = "off";
   const REWARD_POINTS = 100;                          // one free meal: a burger with fries
   const pointsFor = (cents) => Math.floor(cents / 100);   // 1 point for each whole euro paid
 
