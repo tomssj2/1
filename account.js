@@ -9,7 +9,10 @@
 
 window.FCAccount = (function () {
   const MODE = "off";
-  const REWARD_POINTS = 100;                          // one free meal: a burger with fries
+  const REWARDS = [                                   // cheapest first
+    { id: "drink", points: 30 },                      // one soft drink
+    { id: "burger", points: 100 },                    // one burger with fries
+  ];
   const pointsFor = (cents) => Math.floor(cents / 100);   // 1 point for each whole euro paid
 
   const KEY = "fc-accounts";
@@ -31,7 +34,7 @@ window.FCAccount = (function () {
   }
 
   return {
-    MODE, REWARD_POINTS, pointsFor, user, has,
+    MODE, REWARDS, pointsFor, user, has,
     any: () => Object.keys(data.users).length > 0,
     create(email, name, phone) {
       data.users[email] = { email, name, phone, points: 0, orders: [], favorites: [] };

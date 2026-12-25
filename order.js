@@ -178,15 +178,24 @@
     perksTitle: ["Eat, collect, eat free", "Τρως, μαζεύεις, τρως δωρεάν"],
     perk1: ["Order your last meal again with one tap.", "Παράγγειλε ξανά το ίδιο με ένα άγγιγμα."],
     perk2: ["Save your burgers just the way you like them.", "Αποθήκευσε τα burgers σου όπως τα θέλεις."],
-    perk3: ["Get 1 point for every euro. {n} points are a free burger with fries.", "Κέρδισε 1 πόντο για κάθε ευρώ. Με {n} πόντους, ένα burger με πατάτες δωρεάν."],
+    perk3: ["Get 1 point for every euro. {d} points are a free soft drink, {b} a free burger with fries.", "Κέρδισε 1 πόντο για κάθε ευρώ. Με {d} πόντους ένα αναψυκτικό δωρεάν, με {b} ένα burger με πατάτες."],
     email: "Email",
     eEmail: ["Write your email, like maria@example.com.", "Γράψε το email σου, π.χ. maria@example.com."],
     eUnknown: ["There's no account with this email. Check it, or create an account.", "Δεν υπάρχει λογαριασμός με αυτό το email. Έλεγξέ το ή δημιούργησε λογαριασμό."],
     eTaken: ["This email already has an account. Sign in instead.", "Υπάρχει ήδη λογαριασμός με αυτό το email. Κάνε σύνδεση."],
     hello: ["Hi", "Γεια σου"],
     points: ["points", "πόντοι"],
-    toGo: ["{n} more points for a free burger with fries.", "Ακόμα {n} πόντοι για ένα δωρεάν burger με πατάτες."],
-    ready: ["You have a free burger with fries! Use it when you order.", "Έχεις ένα δωρεάν burger με πατάτες! Χρησιμοποίησέ το στην παραγγελία σου."],
+    drink: ["Free soft drink", "Δωρεάν αναψυκτικό"],
+    burger: ["Free burger with fries", "Δωρεάν burger με πατάτες"],
+    toGo: ["{n} more points for your next reward.", "Ακόμα {n} πόντοι για το επόμενο δώρο."],
+    ready: ["You have enough points for any reward!", "Έχεις αρκετούς πόντους για οποιοδήποτε δώρο!"],
+    usePoints: ["Use your points", "Εξαργύρωσε τους πόντους σου"],
+    redeem: ["Redeem", "Εξαργύρωση"],
+    chooseFree: ["Choose what you want for free", "Διάλεξε τι θέλεις δωρεάν"],
+    withFries: ["with fries", "με πατάτες"],
+    free: ["Free", "Δωρεάν"],
+    pointsUsed: ["Points used", "Χρήση πόντων"],
+    pointsWon: ["Points earned", "Νέοι πόντοι"],
     pastOrders: ["Past orders", "Προηγούμενες παραγγελίες"],
     noOrders: ["No orders yet. Your next one will show up here.", "Δεν υπάρχουν παραγγελίες ακόμα. Η επόμενη θα εμφανιστεί εδώ."],
     reorder: ["Order again", "Παράγγειλε ξανά"],
@@ -197,8 +206,6 @@
     signOut: ["Sign out", "Αποσύνδεση"],
     deleteAccount: ["Delete account", "Διαγραφή λογαριασμού"],
     deleteSure: ["Tap again to delete your account, orders and points", "Πάτα ξανά για διαγραφή λογαριασμού, παραγγελιών και πόντων"],
-    useReward: ["Use {n} points for a free burger with fries (−{m})", "Χρήση {n} πόντων για δωρεάν burger με πατάτες (−{m})"],
-    freeMeal: ["Free meal", "Δωρεάν γεύμα"],
     earn: ["You get {n} points with this order.", "Κερδίζεις {n} πόντους με αυτή την παραγγελία."],
     earnSignIn: ["Sign in to get {n} points with this order", "Συνδέσου για να κερδίσεις {n} πόντους με αυτή την παραγγελία"],
   };
@@ -244,20 +251,33 @@
   const total = () => basket.reduce((sum, l) => sum + unitPrice(l) * l.qty, 0);
   const count = (id) => basket.reduce((n, l) => n + (id && l.id !== id ? 0 : l.qty), 0);
 
-  // ---------- Account: favorites, points and the free meal ----------
+  // ---------- Account: favorites and the last order ----------
 
   const account = window.FCAccount;
   const favorites = () => cleanLines(account.user() ? account.user().favorites : []);
   let placed = null;   // the order just placed, while its last screen is showing
 
-  // The free meal covers the dearest burger in the order, and its fries if it has them.
-  function freeMeal() {
+  // ---------- Rewards paid with points ----------
+
+  const DRINKS = MENU.find((c) => c.id === "drinks").items.filter((i) => i.id !== "alpha");   // no free beer
+  const REWARD_ITEMS = { drink: DRINKS, burger: BURGERS };
+  const chosen = new Set();   // ids of the rewards used on this order
+
+  // What a reward is worth here: the dearest item it covers. A burger's fries are free too.
+  const rewardValue = (id) => Math.max(0, ...basket.filter((l) => REWARD_ITEMS[id].includes(ITEMS[l.id]))
+    .map((l) => ITEMS[l.id].price + (l.extras.includes("fries") ? EXTRAS.fries.price : 0)));
+  const chosenPoints = () => account.REWARDS.reduce((n, r) => n + (chosen.has(r.id) ? r.points : 0), 0);
+
+  // The rewards this order can use, after the points already spent on the other ones.
+  function usableRewards() {
     const u = account.user();
-    if (!u || u.points < account.REWARD_POINTS) return 0;
-    return Math.max(0, ...basket.filter((l) => BURGERS.includes(ITEMS[l.id]))
-      .map((l) => ITEMS[l.id].price + (l.extras.includes("fries") ? EXTRAS.fries.price : 0)));
+    if (!u) return [];
+    return account.REWARDS.filter((r) => rewardValue(r.id) > 0 &&
+      u.points - chosenPoints() + (chosen.has(r.id) ? r.points : 0) >= r.points);
   }
-  const discount = () => (placed ? placed.discount : $("f-reward").checked ? freeMeal() : 0);
+  const usedRewards = () => (placed ? placed.rewards
+    : account.REWARDS.filter((r) => chosen.has(r.id)).map((r) => ({ id: r.id, value: rewardValue(r.id) })));
+  const discount = () => usedRewards().reduce((n, r) => n + r.value, 0);
   const toPay = () => total() - discount();
 
   function addLine(line) {
@@ -319,7 +339,7 @@
     return `<li><div class="line-top"><span>${tools ? "" : l.qty + " × "}${name}</span><span>${money(unitPrice(l) * l.qty)}</span></div>
       ${lineDetails(l)}${tools ? `<div class="line-tools">${stepper("line-" + i, l.qty, name)}${
         ITEMS[l.id].has ? `<button type="button" class="link" data-act="edit" data-key="line-${i}" aria-label="${t("edit")}: ${name}">${t("edit")}</button>` : ""}</div>` : ""}</li>`;
-  }).join("")}</ul>${discount() ? `<p class="line-top free"><span>${t("freeMeal")}</span><span>−${money(discount())}</span></p>` : ""}
+  }).join("")}</ul>${usedRewards().map((r) => `<p class="line-top free"><span>${t(r.id)}</span><span>−${money(r.value)}</span></p>`).join("")}
     <p class="total"><span>${t("total")}</span><span class="price">${money(toPay())}</span></p>`;
 
   function draw() {
@@ -328,10 +348,15 @@
     const { act, key } = on ? on.dataset : {};
     const area = act && (on.closest("#lines") ? $("lines") : on.closest("[data-side]"));
 
-    const free = freeMeal();
-    if (!free) $("f-reward").checked = false;
-    $("reward").hidden = !free;
-    $("reward-text").textContent = fill("useReward", { n: account.REWARD_POINTS, m: money(free) });
+    if (!placed) {
+      const usable = usableRewards();
+      account.REWARDS.forEach((r) => { if (!usable.includes(r)) chosen.delete(r.id); });
+      const focused = on && on.name === "reward" ? on.value : "";
+      $("rewards").innerHTML = usable.map((r) => `<label class="opt reward"><input type="checkbox" name="reward" value="${r.id}"${chosen.has(r.id) ? " checked" : ""}>
+        <span>${t(r.id)} (−${money(rewardValue(r.id))}), ${r.points} ${t("points")}</span></label>`).join("");
+      const again = focused && $("rewards").querySelector(`[value="${focused}"]`);
+      if (again) again.focus({ preventScroll: true });
+    }
     const points = account.pointsFor(toPay());
     $("earn").hidden = account.MODE === "off" || !points;
     $("earn").innerHTML = account.user() ? fill("earn", { n: points }) : `<a href="#account">${fill("earnSignIn", { n: points })}</a>`;
@@ -565,10 +590,9 @@
       }) === true;
     } catch (err) { sentOk = false; }
     button.disabled = false;
-    const spent = discount() ? account.REWARD_POINTS : 0;
     placed = {
       id: Date.now(), date: Date.now(), lines: basket.map((l) => ({ ...l })),
-      total: toPay(), discount: discount(), spent, earned: account.pointsFor(toPay()),
+      total: toPay(), rewards: usedRewards(), spent: chosenPoints(), earned: account.pointsFor(toPay()),
     };
     if (sentOk || account.MODE === "preview") account.addOrder(placed);
     showView();
@@ -584,14 +608,15 @@
       <div class="done-actions"><a class="btn btn-primary" href="tel:+302332300947">${t("call")}</a>
         <button type="button" class="link" id="done-back">${t(sentOk ? "again" : "back")}</button></div>
       <div class="receipt"><dl>${row("time", $("f-time").selectedOptions[0].textContent)}${row("name", $("f-name").value.trim())}
-        ${row("phone", $("f-phone").value.trim())}${row("noteShort", $("f-note").value.trim())}</dl>${lineList(false)}</div>`;
+        ${row("phone", $("f-phone").value.trim())}${row("noteShort", $("f-note").value.trim())}
+        ${row("pointsUsed", placed.spent)}${account.user() ? row("pointsWon", placed.earned) : ""}</dl>${lineList(false)}</div>`;
   }
 
   $("done").addEventListener("click", (e) => {
     if (e.target.id !== "done-back") return;
     if (sentOk) {
       basket = [];
-      $("f-reward").checked = false;
+      chosen.clear();
     } else if (account.MODE === "preview") account.undoOrder(placed);   // never sent, so not a past order
     sentOk = null;
     placed = null;
@@ -633,13 +658,14 @@
     $("test-account").hidden = !preview || Boolean(u);
     $("signin").hidden = Boolean(u);
     $("member").hidden = !u;
-    $("perk3").textContent = fill("perk3", { n: account.REWARD_POINTS });
+    $("perk3").textContent = fill("perk3", { d: account.REWARDS[0].points, b: account.REWARDS[1].points });
     $("new-fields").hidden = !creating;
     $("signin-title").textContent = $("signin-go").textContent = t(creating ? "createAccount" : "signIn");
     $("signin-swap").textContent = t(creating ? "toSignIn" : "toCreate");
     if (!u) return;
 
-    const goal = account.REWARD_POINTS;
+    const next = account.REWARDS.find((r) => r.points > u.points);
+    const goal = next ? next.points : u.points;
     const favs = favorites();
     const day = new Intl.DateTimeFormat(lang === "el" ? "el-GR" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Athens" });
     const pastOrder = (o, i) => `<li><div><h3>${day.format(o.date)}</h3>
@@ -649,7 +675,9 @@
     $("member").innerHTML = `<section class="points"><h2>${t("hello")}, ${esc(u.name)}!</h2>
         <p class="score"><b>${u.points}</b> ${t("points")}</p>
         <div class="bar" aria-hidden="true"><i style="width:${Math.min(100, (u.points / goal) * 100)}%"></i></div>
-        <p>${u.points >= goal ? t("ready") : fill("toGo", { n: goal - u.points })}</p></section>
+        <p>${next ? fill("toGo", { n: goal - u.points }) : t("ready")}</p></section>
+      <section class="redeem-list"><h2>${t("usePoints")}</h2><ul>${account.REWARDS.map((r) => `<li><div><h3>${t(r.id)}</h3><p>${r.points} ${t("points")}</p></div>
+        <button type="button" class="add" data-act="redeem" data-key="${r.id}" aria-label="${t("redeem")}: ${t(r.id)}"${u.points < r.points ? " disabled" : ""}>${t("redeem")}</button></li>`).join("")}</ul></section>
       <div class="member-grid">
         <section><h2>${t("pastOrders")}</h2>${u.orders.length ? `<ul class="history">${u.orders.map(pastOrder).join("")}</ul>` : `<p class="empty">${t("noOrders")}</p>`}</section>
         <section><h2>${t("favorites")}</h2>${favs.length ? `<ul class="favs">${favoriteRows(favs, true)}</ul>` : `<p class="empty">${t("noFavorites")}</p>`}</section>
@@ -674,24 +702,44 @@
     $("page-title").focus({ preventScroll: true });
   }
 
-  function toOrder(lines) {
+  function toOrder(lines, reward) {
     if (sentOk !== null) {   // leaving the last screen: that order is finished
       basket = [];
       sentOk = null;
       placed = null;
-      $("f-reward").checked = false;
+      chosen.clear();
     }
     lines.forEach(addLine);
+    if (reward) chosen.add(reward);
     location.hash = "#menu";
     showView();
     goTo($("ticket"), $("ticket-title"));
   }
+
+  // Pick the free item, then it goes straight into the order with the reward switched on.
+  const redeem = $("redeem");
+  function openRedeem(id) {
+    const fries = id === "burger";
+    redeem.innerHTML = `<div class="c-head"><h2 id="r-title">${t(id)}</h2><button type="button" class="c-close" aria-label="${t("close")}">×</button></div>
+      <ul aria-label="${t("chooseFree")}">${REWARD_ITEMS[id].map((i) => `<li><button type="button" class="pick" data-item="${i.id}" data-reward="${id}">
+        <span>${tr(i.name)}${fries ? ` ${t("withFries")}` : ""}</span><span><s>${money(i.price + (fries ? EXTRAS.fries.price : 0))}</s>${t("free")}</span></button></li>`).join("")}</ul>`;
+    redeem.showModal();
+  }
+  redeem.addEventListener("click", (e) => {
+    const pick = e.target.closest(".pick");
+    if (pick) {
+      const { item, reward } = pick.dataset;
+      redeem.close();
+      toOrder([{ id: item, qty: 1, extras: reward === "burger" ? ["fries"] : [], without: [] }], reward);
+    } else if (e.target === redeem || e.target.closest(".c-close")) redeem.close();
+  });
 
   $("member").addEventListener("click", (e) => {
     const b = e.target.closest("[data-act]");
     if (!b) return;
     const { act, key } = b.dataset;
     const i = Number(key.split("-")[1]);
+    if (act === "redeem") return openRedeem(key);
     if (act === "reorder") return toOrder(cleanLines(account.user().orders[i].lines));
     if (act === "fav-add") return toOrder([favorites()[i]]);
     if (act === "delete" && !sureDelete) {
@@ -742,17 +790,17 @@
     signedIn();
   });
 
-  // Preview only: a made-up customer with enough points for a free meal.
+  // Preview only: a made-up customer with enough points for both rewards.
   $("test-account").addEventListener("click", () => {
     const line = (id, qty, extras = [], without = []) => ({ id, qty, extras, without });
     const order = (daysAgo, ...lines) => {
       const sum = lines.reduce((n, l) => n + unitPrice(l) * l.qty, 0);
       const date = Date.now() - daysAgo * 86400000;
-      return { id: date, date, lines, total: sum, discount: 0, spent: 0, earned: account.pointsFor(sum) };
+      return { id: date, date, lines, total: sum, rewards: [], spent: 0, earned: account.pointsFor(sum) };
     };
     const mine = line("dirty-cow", 1, ["fries", "xbacon"], ["onions"]);
     account.openTest({
-      email: "test@example.com", name: t("testName"), phone: "0000000000", points: 112,
+      email: "test@example.com", name: t("testName"), phone: "0000000000", points: 150,
       orders: [
         order(4, mine, line("choc-shake", 1)),
         order(12, line("funky-chick", 2, ["fries"]), line("coke", 2)),
@@ -801,7 +849,11 @@
   FIELDS.forEach((f) => { if (typeof pickup[f] === "string") $("f-" + f).value = pickup[f]; });
 
   fillPickup();
-  $("f-reward").addEventListener("change", draw);
+  $("rewards").addEventListener("change", (e) => {
+    if (e.target.checked) chosen.add(e.target.value);
+    else chosen.delete(e.target.value);
+    draw();
+  });
 
   let first = null;
   try { first = localStorage.getItem("fc-lang"); } catch (e) {}
