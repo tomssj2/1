@@ -25,9 +25,9 @@ jobs:
       - name: Collect site files
         run: |
           mkdir _site
-          cp -r index.html styles.css script.js assets _site/
-      # The order page is not linked from the site yet. It is served at /preview/, with
-      # customer accounts switched to preview mode and hidden from search engines.
+          cp -r index.html order.html styles.css order.css script.js order.js account.js assets _site/
+      # /preview/ is the same order page with customer accounts switched to preview mode.
+      # It is not linked from the site and is hidden from search engines.
       - name: Build order page preview
         run: |
           mkdir _site/preview

@@ -118,6 +118,7 @@ html:has(.order-page) { scroll-padding-top: 0; }
 .err { color: var(--red); font-weight: 500; font-size: .92rem; margin: 4px 0 0; }
 .err:empty { display: none; }
 .small { font-size: .92rem; line-height: 1.45; color: var(--muted); margin: 0 0 14px; }
+.phone-step { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; background: var(--turq-soft); font-weight: 700; font-size: .98rem; line-height: 1.4; }
 .center { text-align: center; margin: 12px 0 0; }
 .place { width: 100%; padding-inline: 12px; }
 

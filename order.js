@@ -137,6 +137,8 @@
     note: ["Note for the kitchen (optional)", "Σημείωση για την κουζίνα (προαιρετικά)"],
     allergy: ["Food allergy? Call us on 2332 300947 before you order.", "Έχεις κάποια αλλεργία; Κάλεσέ μας στο 2332 300947 πριν παραγγείλεις."],
     place: ["Place order", "Παραγγελία"],
+    // Remove this line, here and in order.html, once sendOrder() works.
+    phoneStep: ["We can't receive online orders yet. After this step, call 2332 300947 to place your order.", "Δεν λαμβάνουμε ακόμα online παραγγελίες. Μετά από αυτό το βήμα, κάλεσε στο 2332 300947 για να παραγγείλεις."],
     pay: ["You pay at the shop when you pick up.", "Πληρώνεις στο κατάστημα, κατά την παραλαβή."],
     eName: ["Write your name so we know whose order it is.", "Γράψε το όνομά σου για να ξέρουμε ποιανού είναι η παραγγελία."],
     ePhone: ["Write a phone number with at least 10 digits.", "Γράψε ένα τηλέφωνο με τουλάχιστον 10 ψηφία."],

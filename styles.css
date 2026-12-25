@@ -105,6 +105,8 @@ h2 { font-size: clamp(2.6rem, 6vw, 4rem); color: var(--red); }
 .btn-primary { background: var(--red); color: var(--white); box-shadow: 4px 4px 0 var(--ink); }
 .btn-primary:hover { box-shadow: 6px 6px 0 var(--ink); }
 
+.hero .btn-primary { background: var(--cream); color: var(--red); }
+
 .btn-ghost { background: transparent; color: var(--white); border-color: var(--white); }
 .btn-ghost:hover { background: var(--white); color: var(--red); }
 
@@ -500,6 +502,12 @@ html[lang="el"] .addr-gr { display: none; }
   .sticker-2 { right: -4%; }
   .visit-grid { grid-template-columns: 1fr; }
   .menu-panel { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 761px) and (max-width: 960px) {
+  .site-nav { gap: 16px; white-space: nowrap; }
+  .site-nav a { font-size: 1.05rem; letter-spacing: .5px; }
+  .brand-name { font-size: 1.3rem; white-space: nowrap; }
 }
 
 @media (max-width: 760px) {
