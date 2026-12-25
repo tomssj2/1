@@ -1,14 +1,15 @@
 // Funky Cow — customer accounts for the order page.
 //
 // NOT CONNECTED YET. MODE decides what customers see:
-//   "off"      no account link at all. Keep this on the live site until there is a back end.
-//   "preview"  for trying the design: everything is saved only in this browser, and there is
-//              no real sign-in check.
+//   "off"   no account link at all (also remove the Sign in link in index.html).
+//   "test"  accounts work, but everything is saved only in the customer's own browser, there is
+//           no real sign-in check, and the page says that points don't count yet.
+//   "on"    for when there is a back end.
 // With a back end, replace the localStorage reads and writes below. Points must then be
 // counted by the server, because anything kept in the browser can be changed by the customer.
 
 window.FCAccount = (function () {
-  const MODE = "off";
+  const MODE = "test";
   const REWARDS = [                                   // cheapest first
     { id: "drink", points: 30 },                      // one soft drink
     { id: "burger", points: 100 },                    // one burger with fries
@@ -44,7 +45,7 @@ window.FCAccount = (function () {
     signIn(email) { data.current = email; save(); },
     signOut() { data.current = null; save(); },
     remove() { delete data.users[data.current]; data.current = null; save(); },
-    // A sample customer for the preview. Opening it again puts the samples back.
+    // A sample customer for showing the page. Opening it again puts the samples back.
     openTest(sample) { data.users[sample.email] = sample; data.current = sample.email; save(); },
     addOrder(order) {
       update((u) => {

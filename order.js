@@ -174,7 +174,8 @@
     openTest: ["Open the test account", "Άνοιγμα δοκιμαστικού λογαριασμού"],
     testName: ["Test Customer", "Δοκιμαστικός Πελάτης"],
     backToMenu: ["Back to the menu", "Πίσω στο μενού"],
-    previewNote: ["Preview: accounts are saved only in this browser and orders aren't sent to the shop, so points don't count yet.", "Δοκιμαστική έκδοση: οι λογαριασμοί αποθηκεύονται μόνο σε αυτόν τον browser και οι παραγγελίες δεν στέλνονται στο κατάστημα, οπότε οι πόντοι δεν ισχύουν ακόμα."],
+    pointsTest: ["Points are only a test for now and can't be used at the shop yet.", "Οι πόντοι είναι προς το παρόν δοκιμαστικοί και δεν ισχύουν ακόμα στο κατάστημα."],
+    testNote: ["This is a test version. Accounts are saved only in this browser, and points can't be used at the shop yet.", "Δοκιμαστική έκδοση. Οι λογαριασμοί αποθηκεύονται μόνο σε αυτόν τον browser και οι πόντοι δεν ισχύουν ακόμα στο κατάστημα."],
     perksTitle: ["Eat, collect, eat free", "Τρως, μαζεύεις, τρως δωρεάν"],
     perk1: ["Order your last meal again with one tap.", "Παράγγειλε ξανά το ίδιο με ένα άγγιγμα."],
     perk2: ["Save your burgers just the way you like them.", "Αποθήκευσε τα burgers σου όπως τα θέλεις."],
@@ -358,8 +359,9 @@
       if (again) again.focus({ preventScroll: true });
     }
     const points = account.pointsFor(toPay());
-    $("earn").hidden = account.MODE === "off" || !points;
-    $("earn").innerHTML = account.user() ? fill("earn", { n: points }) : `<a href="#account">${fill("earnSignIn", { n: points })}</a>`;
+    const testing = account.MODE === "test";
+    $("earn").hidden = !points || account.MODE === "off" || (testing && !account.user());
+    $("earn").innerHTML = account.user() ? fill("earn", { n: points }) + (testing ? " " + t("pointsTest") : "") : `<a href="#account">${fill("earnSignIn", { n: points })}</a>`;
 
     document.querySelectorAll("[data-side]").forEach((n) => { n.innerHTML = dishSide(ITEMS[n.dataset.side]); });
     $("lines").innerHTML = basket.length ? lineList(true) : `<p class="empty">${t("empty")}</p>`;
@@ -594,7 +596,7 @@
       id: Date.now(), date: Date.now(), lines: basket.map((l) => ({ ...l })),
       total: toPay(), rewards: usedRewards(), spent: chosenPoints(), earned: account.pointsFor(toPay()),
     };
-    if (sentOk || account.MODE === "preview") account.addOrder(placed);
+    if (sentOk || account.MODE === "test") account.addOrder(placed);
     showView();
     if (sentOk) stored(local, "fc-order", []);
     scrollTo({ top: 0, behavior: "instant" });
@@ -604,7 +606,7 @@
   function drawDone() {
     const row = (key, value) => (value ? `<dt>${t(key)}</dt><dd>${esc(value)}</dd>` : "");
     $("done").innerHTML = `<h2 tabindex="-1">${t(sentOk ? "sentTitle" : "notSentTitle")}</h2>
-      <p>${t(sentOk ? "sent" : "notSent")}</p>
+      <p>${t(sentOk ? "sent" : "notSent")}${placed.spent && account.MODE === "test" ? " " + t("pointsTest") : ""}</p>
       <div class="done-actions"><a class="btn btn-primary" href="tel:+302332300947">${t("call")}</a>
         <button type="button" class="link" id="done-back">${t(sentOk ? "again" : "back")}</button></div>
       <div class="receipt"><dl>${row("time", $("f-time").selectedOptions[0].textContent)}${row("name", $("f-name").value.trim())}
@@ -617,7 +619,7 @@
     if (sentOk) {
       basket = [];
       chosen.clear();
-    } else if (account.MODE === "preview") account.undoOrder(placed);   // never sent, so not a past order
+    } else if (account.MODE === "test") account.undoOrder(placed);   // never sent, so not a past order
     sentOk = null;
     placed = null;
     showView();
@@ -653,9 +655,9 @@
     $("account-button").hidden = account.MODE === "off" || accountOpen();
     $("account-button").textContent = u ? `${t("account")}: ${u.points} ${t("points")}` : t("signInOrCreate");
     if (account.MODE === "off") return;
-    const preview = account.MODE === "preview";
-    document.querySelector(".notice").hidden = !preview;
-    $("test-account").hidden = !preview || Boolean(u);
+    const testing = account.MODE === "test";
+    document.querySelector(".notice").hidden = !testing;
+    $("test-account").hidden = !testing || Boolean(u);
     $("signin").hidden = Boolean(u);
     $("member").hidden = !u;
     $("perk3").textContent = fill("perk3", { d: account.REWARDS[0].points, b: account.REWARDS[1].points });
@@ -790,7 +792,7 @@
     signedIn();
   });
 
-  // Preview only: a made-up customer with enough points for both rewards.
+  // Test mode only: a made-up customer with enough points for both rewards.
   $("test-account").addEventListener("click", () => {
     const line = (id, qty, extras = [], without = []) => ({ id, qty, extras, without });
     const order = (daysAgo, ...lines) => {
