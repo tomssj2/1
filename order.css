@@ -15,6 +15,13 @@ html:has(.order-page) { scroll-padding-top: 0; }
 .order-top { background: var(--red); color: var(--white); padding: 34px 0 28px; }
 .order-top h1 { font-size: clamp(2.6rem, 7vw, 4.2rem); color: var(--cream); }
 .order-top p { margin: 10px 0 0; }
+.account-button {
+  display: inline-flex; align-items: center; min-height: 48px; margin-top: 18px; padding: 0 22px;
+  border-radius: 999px; background: var(--cream); color: var(--red); text-decoration: none;
+  font-family: var(--font-display); font-weight: 900; font-size: 1.25rem;
+}
+.account-button:hover { background: var(--white); }
+.account-button:focus-visible { outline: 3px solid var(--white); }
 .noscript { padding: 40px 20px; font-size: 1.2rem; }
 
 .cats {

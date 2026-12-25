@@ -166,6 +166,7 @@
     account: ["Your account", "Ο λογαριασμός σου"],
     signIn: ["Sign in", "Σύνδεση"],
     createAccount: ["Create account", "Δημιουργία λογαριασμού"],
+    signInOrCreate: ["Sign in or create account", "Σύνδεση ή δημιουργία λογαριασμού"],
     toCreate: ["New here? Create an account", "Πρώτη φορά; Δημιούργησε λογαριασμό"],
     toSignIn: ["Already have an account? Sign in", "Έχεις ήδη λογαριασμό; Σύνδεση"],
     openTest: ["Open the test account", "Άνοιγμα δοκιμαστικού λογαριασμού"],
@@ -622,6 +623,8 @@
     $("account-link").hidden = account.MODE === "off";
     $("account-label").textContent = u ? `${u.points} ${t("points")}` : t("signIn");
     $("account-link").setAttribute("aria-label", u ? `${t("account")}, ${u.points} ${t("points")}` : t("signIn"));
+    $("account-button").hidden = account.MODE === "off" || accountOpen();
+    $("account-button").textContent = u ? `${t("account")}: ${u.points} ${t("points")}` : t("signInOrCreate");
     if (account.MODE === "off") return;
     const preview = account.MODE === "preview";
     document.querySelector(".notice").hidden = !preview;
