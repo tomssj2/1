@@ -38,6 +38,10 @@ jobs:
               -e 's#assets/#../assets/#g' \
               -e 's#<meta name="theme-color"#<meta name="robots" content="noindex">\n  &#' \
               order.html > _site/preview/index.html
+      # Browsers keep files for 10 minutes. A new address per release stops them from
+      # mixing an old script or stylesheet with a new page.
+      - name: Version scripts and stylesheets
+        run: sed -i -E "s#(src|href)=\"([^\":]+\.(js|css))\"#\1=\"\2?v=${GITHUB_SHA::8}\"#" _site/*.html _site/preview/*.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
